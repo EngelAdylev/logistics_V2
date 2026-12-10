@@ -23,4 +23,7 @@
              relativeToChangelogFile="false"/>
     <include file="classpath:db/changelog/V9__wagon_comment.sql"
              relativeToChangelogFile="false"/>
+    <changeSet id="10-document-operation-identity" author="alis">
+        <sqlFile path="V10__document_operation_identity.sql" relativeToChangelogFile="true"/>
+    </changeSet>
 </databaseChangeLog>

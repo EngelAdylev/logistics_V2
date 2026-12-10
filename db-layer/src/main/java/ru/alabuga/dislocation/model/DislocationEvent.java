@@ -29,7 +29,8 @@ public class DislocationEvent {
     @Column(updatable = false)
     private Instant createdAt;
 
-    @Column(unique = true, nullable = false)
+    // Идентификатор исходного документа, повторяется для разных операций.
+    @Column(nullable = false)
     private UUID rzdId;
 
     @Column(nullable = false)

@@ -14,10 +14,8 @@ public interface DislocationEventRepository
         extends JpaRepository<DislocationEvent, UUID>,
                 QuerydslPredicateExecutor<DislocationEvent> {
 
-    boolean existsByRzdId(UUID rzdId);
-
-    boolean existsByWagonNumberAndOperationCodeAndOperationDatetime(
-            String wagonNumber, String operationCode, Instant operationDatetime);
+    boolean existsByWagonNumberAndOperationCodeAndOperationDatetimeAndStationCode(
+            String wagonNumber, String operationCode, Instant operationDatetime, String stationCode);
 
     @Query("SELECT e FROM DislocationEvent e WHERE e.trip.id = :tripId ORDER BY e.operationDatetime ASC")
     List<DislocationEvent> findByTripIdOrdered(@Param("tripId") UUID tripId);

@@ -37,14 +37,15 @@ public class DislocationProcessingService {
     private final WagonTripRepository tripRepo;
 
     public void process(DislocationWebhookPayload payload) {
-        // 1. Идемпотентность по rzd_id
-        if (eventRepo.existsByRzdId(payload.getRzdId())) {
-            return;
-        }
-        // 1b. Логическая дедупликация: одна операция на вагон в момент времени
+        // _id — идентификатор документа: один документ может содержать новые операции.
+        // Дубли определяем по самой операции, включая станцию.
         if (payload.getOperationCode() != null && payload.getOperationDatetime() != null
-                && eventRepo.existsByWagonNumberAndOperationCodeAndOperationDatetime(
-                        payload.getWagonNumber(), payload.getOperationCode(), payload.getOperationDatetime())) {
+                && eventRepo.existsByWagonNumberAndOperationCodeAndOperationDatetimeAndStationCode(
+                        payload.getWagonNumber(), payload.getOperationCode(),
+                        payload.getOperationDatetime(), payload.getStationCode())) {
+            log.debug("Skipping duplicate operation: document={}, wagon={}, operation={}, time={}, station={}",
+                    payload.getRzdId(), payload.getWagonNumber(), payload.getOperationCode(),
+                    payload.getOperationDatetime(), payload.getStationCode());
             return;
         }
 
